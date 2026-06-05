@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Crédito Personal — Banamex & Santander</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon">💳</span>
+          <span class="brand-name">SimulaCredit MX</span>
+        </div>
+        <span class="header-tag">Herramienta educativa · Proyecto Académico</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Tabs de banco -->
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" data-target="banamex" onclick="switchTab('banamex', this)">
+        <span class="bank-dot bana"></span> Banamex
+      </button>
+      <button class="tab-btn" data-target="santander" onclick="switchTab('santander', this)">
+        <span class="bank-dot sant"></span> Santander
+      </button>
+    </div>
+
+    <!-- ===== PANEL BANAMEX ===== -->
+    <section id="panel-banamex" class="bank-panel active">
+      <div class="bank-header bana-bg">
+        <div class="bank-meta">
+          <h2 class="bank-title">Crédito Personal Banamex</h2>
+          <p class="bank-desc">Amortización constante · Tasa ordinaria · IVA 16% sobre intereses</p>
+        </div>
+        <div class="bank-rates">
+          <span class="rate-chip">Tasa base: 34% anual</span>
+          <span class="rate-chip">CAT promedio: 50.7%</span>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-grid">
+          <div class="field">
+            <label for="b-nombre">Nombre del solicitante</label>
+            <input type="text" id="b-nombre" placeholder="Ej. Juan Pérez García">
+          </div>
+          <div class="field">
+            <label for="b-monto">Monto del crédito ($)</label>
+            <input type="number" id="b-monto" value="150000" min="5000" max="500000" step="1000">
+          </div>
+          <div class="field">
+            <label for="b-tasa">Tasa de interés anual (%)</label>
+            <input type="number" id="b-tasa" value="34" step="0.1" min="1" max="100">
+          </div>
+          <div class="field">
+            <label for="b-plazo">Plazo del financiamiento</label>
+            <select id="b-plazo">
+              <option value="12">12 meses</option>
+              <option value="24">24 meses</option>
+              <option value="36">36 meses</option>
+              <option value="48" selected>48 meses</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-cotizar bana" onclick="cotizar('b')">Cotizar</button>
+          <button class="btn-pdf" id="b-btn-pdf" onclick="imprimirPDF('b')" disabled>⬇ Imprimir PDF</button>
+          <button class="btn-limpiar" onclick="limpiar('b')">Limpiar</button>
+        </div>
+      </div>
+
+      <div id="b-metrics" class="metrics-row hidden">
+        <div class="metric-card">
+          <p class="metric-label">Monto aprobado</p>
+          <p class="metric-value accent-blue" id="b-m0">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Comisión apertura</p>
+          <p class="metric-value" id="b-mc">—</p>
+          <p class="metric-sub" id="b-mc-pct">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Total a financiar</p>
+          <p class="metric-value accent-orange" id="b-mtf">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Primer pago</p>
+          <p class="metric-value" id="b-m1">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Total a pagar</p>
+          <p class="metric-value accent-red" id="b-m2">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Total intereses + IVA</p>
+          <p class="metric-value" id="b-m3">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">CAT estimado</p>
+          <p class="metric-value accent-green" id="b-m4">—</p>
+        </div>
+      </div>
+
+      <div id="b-tabla-wrap" class="tabla-placeholder">
+        <p>Ingresa los datos y presiona <strong>Cotizar</strong> para ver la tabla de amortización mensual</p>
+      </div>
+    </section>
+
+    <!-- ===== PANEL SANTANDER ===== -->
+    <section id="panel-santander" class="bank-panel">
+      <div class="bank-header sant-bg">
+        <div class="bank-meta">
+          <h2 class="bank-title">Crédito Personal Santander</h2>
+          <p class="bank-desc">Amortización constante · Tasa diferenciada · IVA 16% sobre intereses</p>
+        </div>
+        <div class="bank-rates">
+          <span class="rate-chip">Tasa base: 29% anual</span>
+          <span class="rate-chip">CAT promedio: 44.2%</span>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-grid">
+          <div class="field">
+            <label for="s-nombre">Nombre del solicitante</label>
+            <input type="text" id="s-nombre" placeholder="Ej. María López Reyes">
+          </div>
+          <div class="field">
+            <label for="s-monto">Monto del crédito ($)</label>
+            <input type="number" id="s-monto" value="150000" min="5000" max="700000" step="1000">
+          </div>
+          <div class="field">
+            <label for="s-tasa">Tasa de interés anual (%)</label>
+            <input type="number" id="s-tasa" value="29" step="0.1" min="1" max="100">
+          </div>
+          <div class="field">
+            <label for="s-plazo">Plazo del financiamiento</label>
+            <select id="s-plazo">
+              <option value="6">6 meses</option>
+              <option value="12">12 meses</option>
+              <option value="24">24 meses</option>
+              <option value="36" selected>36 meses</option>
+              <option value="48">48 meses</option>
+              <option value="60">60 meses</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-cotizar sant" onclick="cotizar('s')">Cotizar</button>
+          <button class="btn-pdf" id="s-btn-pdf" onclick="imprimirPDF('s')" disabled>⬇ Imprimir PDF</button>
+          <button class="btn-limpiar" onclick="limpiar('s')">Limpiar</button>
+        </div>
+      </div>
+
+      <div id="s-metrics" class="metrics-row hidden">
+        <div class="metric-card">
+          <p class="metric-label">Monto aprobado</p>
+          <p class="metric-value accent-blue" id="s-m0">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Comisión apertura</p>
+          <p class="metric-value" id="s-mc">—</p>
+          <p class="metric-sub" id="s-mc-pct">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Total a financiar</p>
+          <p class="metric-value accent-orange" id="s-mtf">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Primer pago</p>
+          <p class="metric-value" id="s-m1">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Total a pagar</p>
+          <p class="metric-value accent-red" id="s-m2">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Total intereses + IVA</p>
+          <p class="metric-value" id="s-m3">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">CAT estimado</p>
+          <p class="metric-value accent-green" id="s-m4">—</p>
+        </div>
+      </div>
+
+      <div id="s-tabla-wrap" class="tabla-placeholder">
+        <p>Ingresa los datos y presiona <strong>Cotizar</strong> para ver la tabla de amortización mensual</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Proyecto académico · Desarrollo Web Integral · 9° Cuatrimestre · Los datos son ilustrativos</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

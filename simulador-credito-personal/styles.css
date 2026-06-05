@@ -1,0 +1,347 @@
+/* ============================================================
+   SimulaCredit MX — Estilos Institucionales
+   Proyecto: Simulador de Crédito Personal Banamex & Santander
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bana-red: #E30613;
+  --bana-dark: #9B0009;
+  --sant-red: #EC0000;
+  --sant-dark: #A50000;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface2: #f8f9fc;
+  --border: #e2e6ed;
+  --text: #1a202c;
+  --text-muted: #718096;
+  --green: #1D9E75;
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ---- Header ---- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+.brand-icon { font-size: 22px; }
+.header-tag {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+
+/* ---- Layout ---- */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+main.container { padding-top: 32px; padding-bottom: 60px; }
+
+/* ---- Tabs ---- */
+.tabs-wrapper {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--text); border-color: #c0c8d6; }
+.tab-btn.active {
+  color: var(--text);
+  border-color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.bank-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.bank-dot.bana { background: var(--bana-red); }
+.bank-dot.sant { background: var(--sant-red); }
+
+/* ---- Panel ---- */
+.bank-panel {
+  display: none;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.bank-panel.active { display: block; }
+
+/* ---- Bank header ---- */
+.bank-header {
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.bana-bg { background: linear-gradient(120deg, #8B0000 0%, #E30613 100%); }
+.sant-bg { background: linear-gradient(120deg, #A50000 0%, #EC0000 100%); }
+.bank-title { font-size: 20px; font-weight: 700; color: #fff; }
+.bank-desc { font-size: 13px; color: rgba(255,255,255,0.82); margin-top: 4px; }
+.bank-rates { display: flex; gap: 8px; flex-wrap: wrap; }
+.rate-chip {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255,255,255,0.18);
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ---- Form ---- */
+.form-section { padding: 24px 28px; border-bottom: 1px solid var(--border); }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.field input,
+.field select {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: #94a3b8;
+  background: var(--surface);
+}
+
+/* ---- Buttons ---- */
+.btn-row { display: flex; gap: 12px; }
+.btn-cotizar {
+  flex: 1;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn-cotizar:hover { opacity: 0.88; }
+.btn-cotizar:active { transform: scale(0.98); }
+.btn-cotizar.bana { background: var(--bana-red); }
+.btn-cotizar.sant { background: var(--sant-red); }
+.btn-limpiar {
+  padding: 0 22px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.btn-limpiar:hover { background: var(--surface2); color: var(--text); }
+
+.btn-pdf {
+  padding: 0 20px;
+  height: 44px;
+  border: 1px solid #1D9E75;
+  border-radius: 8px;
+  background: #EAF3DE;
+  color: #3B6D11;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.btn-pdf:hover:not(:disabled) { background: #C0DD97; }
+.btn-pdf:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: var(--border);
+  background: var(--surface2);
+  color: var(--text-muted);
+}
+
+/* ---- Metrics ---- */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+}
+.metrics-row.hidden { display: none; }
+.metric-card {
+  background: var(--surface2);
+  padding: 18px 20px;
+}
+.metric-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.metric-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.metric-value.accent-red { color: var(--bana-red); }
+.metric-value.accent-green { color: var(--green); }
+.metric-value.accent-blue { color: #185FA5; }
+.metric-value.accent-orange { color: #854F0B; }
+.metric-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* ---- Tabla ---- */
+.tabla-placeholder {
+  padding: 48px 28px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.tabla-placeholder strong { color: var(--text); }
+
+.tabla-container { padding: 24px 28px; }
+.tabla-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.tabla-scroll { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  padding: 10px 12px;
+  background: var(--surface2);
+  text-align: right;
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+thead th:first-child { text-align: center; }
+tbody td {
+  padding: 9px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+tbody td:first-child { text-align: center; color: var(--text-muted); font-weight: 600; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafbfe; }
+.td-pago { font-weight: 700; }
+tfoot td {
+  padding: 10px 12px;
+  text-align: right;
+  background: var(--surface2);
+  font-weight: 700;
+  border-top: 2px solid var(--border);
+  font-size: 13px;
+}
+tfoot td:first-child { text-align: center; }
+tfoot .total-label { color: var(--text-muted); }
+
+/* ---- Footer ---- */
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+  text-align: center;
+}
+.site-footer p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .metrics-row { grid-template-columns: 1fr 1fr; }
+  .bank-header { flex-direction: column; align-items: flex-start; }
+  .header-tag { display: none; }
+}
